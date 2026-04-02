@@ -1,0 +1,10 @@
+node_modules/
+dist/
+web/node_modules/
+web/dist/
+*.log
+encar-general-response.json
+encar-premium-response.json
+encar-deploy.tar.gz
+.remote_helper.py
+data/encar.sqlite

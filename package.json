@@ -1,0 +1,40 @@
+{
+  "name": "encar-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ENCAR scraper with daily refresh and landing page.",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "tsx watch src/server/index.ts",
+    "dev:web": "npm --prefix web run dev",
+    "build": "npm run build:api && npm run build:web",
+    "build:api": "tsc -p tsconfig.server.json",
+    "build:web": "npm --prefix web run build",
+    "start": "node dist/server/index.js",
+    "refresh:data": "tsx src/server/scripts/refresh.ts"
+  },
+  "keywords": [
+    "encar",
+    "scraper",
+    "react",
+    "express"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "better-sqlite3": "^12.8.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "node-cron": "^4.2.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.5.0",
+    "concurrently": "^9.2.1",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2"
+  }
+}
